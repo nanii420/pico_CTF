@@ -1,0 +1,70 @@
+Topic - Disk Forensic
+Outline -
+  Review - 
+      metadata
+      File as Hex
+      Exploring in-line metadata
+  Disk analysis
+      Image
+      Layer
+      Sleuthkit
+      Autopsy
+
+Review - Metadata is data about data - exiftool command is used to look at matadata
+        File as a hex - have magic code like ffd8 stands from jfif file - to open hexeditor command is -xxd file_name | hex editor helps to look at individual image like each pixel
+
+Disk analysis - one of the most core concept of forencics analys
+1st topic - Imaging 
+            * Analysis through software
+            * Always work from a copy so the real one doesn't got messed up
+            * in kali we use dd
+              * Partition
+              * entire disk
+So, in dd most the time the command we gonna use, 'if' stands for input file and 'of' is output file and bs- bytes like how many bytes need to r/w and default is 512 but for better speed use 32m
+--> using dd command now, so i have a file name hello.txt and i want to copy the content to another file which is hello1.txt using command ~dd if=hello.txt of=hello1.txt
+output is - 0+1 records in
+0+1 records out
+13 bytes copied, 0.000214519 s, 60.6 kB/s
+warnings** - if you missed up the if and of then orignal disk will lost
+--> lsdlk - to check how many disk partition you have
+--> dd if=dev/sda/; and we can follow some command to copy the disk using gzip and -c to compress 
+
+
+Layers
+    Disk image comes with multiple layers such is :
+      *Multimedia layer
+      *Block
+      *Journal
+      *Metadata
+      *filename- - its the heigest layer or all layers
+
+Sleuthkit - this is used to traverse through all layers
+Normaally start at Multimeadia layer - command line tools that used heres are:
+    *mmstat
+    *mmls
+    *mmcat
+For file name sleuthkit its 
+    *fstat
+    *fls
+    *fcat
+For block layers:
+    *blkstat
+    *blkls
+    *blkcat
+For metadata layer its
+    *istat
+    *ils
+    *icat
+
+--> Problem set 1 - Sleuthkit Intro
+first i donwloaded the disk image then using multi-media layer command tools to find out about disk img. 
+step 1 - download the disk image
+step 2 - unzip using gunzip file_name
+step 3 - ~mmls file name and check which has 0x83 thats used for linux partition and we are looking for it and we found the length also and after putting it in instance code we got the flag
+end
+
+--> Problem set 2 - Disk, Disk, Sleuth!
+so after download and unzip we gonna search using strings and grep 
+step - strings filename | grep pico and we are done  --> grep stands for global regualr expression print and /egrep is extended version for complex pattern
+
+---> problem set 3 -
