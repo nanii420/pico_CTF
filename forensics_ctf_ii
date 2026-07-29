@@ -68,3 +68,31 @@ so after download and unzip we gonna search using strings and grep
 step - strings filename | grep pico and we are done  --> grep stands for global regualr expression print and /egrep is extended version for complex pattern
 
 ---> problem set 3 -
+so after unzip it using multi-media layer to check the diskpartitions that are available 
+~mmls filename and we see the file with 0x83 or starts with 2048
+listing all the file using command ~fls -o 2048 file_name but it will show you the only high level directories thus we goona use another command -9 stands for image offset value
+~fls -ro 2048 file_name so it will give you all recurse directory list and you will see you file name with - down-at-the-bottom.txt 
+tips: we can find the down-at-the-bottom.txt in two ways one is using grep and another one is using less command and then search the file using / and we found the result 
++ r/r 18291:    down-at-the-bottom.txt  note: here 18291 is the inode number
+last step - after getting the txt file i just read the file using icat as we already know the inode number and command is ~icat -o 2048 file_name 18921
+
+p ) ( i ) ( c ) ( o ) ( C ) ( T ) ( F ) ( { ) ( f ) ( 0 ) ( r ) ( 3 ) ( n )
+  \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/ 
+   _     _     _     _     _     _     _     _     _     _     _     _     _  
+  / \   / \   / \   / \   / \   / \   / \   / \   / \   / \   / \   / \   / \ 
+ ( s ) ( 1 ) ( c ) ( 4 ) ( t ) ( 0 ) ( r ) ( _ ) ( n ) ( 0 ) ( v ) ( 1 ) ( c )
+  \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/ 
+   _     _     _     _     _     _     _     _     _     _     _  
+  / \   / \   / \   / \   / \   / \   / \   / \   / \   / \   / \ 
+ ( 3 ) ( _ ) ( 4 ) ( b ) ( d ) ( 7 ) ( 2 ) ( 1 ) ( f ) ( 2 ) ( } ) picoCTF{f0r3ns`c4t0r_n0v1c3_4bd721f2}
+  \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/   \_/ 
+
+//another way to find it is find the block number using istat then use blk
+step 1 - istat -o 2048 dds2-alpine.flag.img 18291
+blkcat -o 2048 dds2-alpine.flag.img 39993 then you will get the flag picoCTF{f0r3ns`c4t0r_n0v1c3_4bd721f2}
+// another way by reading file but here you have give file path after the offset number first
+//fcat method or using path file 
+~fls -ro 2048 -p disk_name |grep "down.the.txt" then we will get the path like r/r : root/down.the.txt like that and after that 
+~fcat -o 2048 /root/down-at-the-bottom.txt dds2-alpine.flag.img  run it and you will find your Flaaaaaaaaag!!!!!
+
+Thank you!
